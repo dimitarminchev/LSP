@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://api.gitbook.com/gitbook-docs.yaml
+# Site-wide GitBook Git Sync: one site with two language variants.
+# Never change the "key" values: GitBook would replace the spaces with new ones.
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+version: 1
+site:
+  title: Linux System Programming
+  structure:
+    - type: space
+      key: space-bg
+      title: Български
+      path: bg
+      default: true
+      content:
+        directory: ./bg
+        language: bg
+    - type: space
+      key: space-en
+      title: English
+      path: en
+      content:
+        directory: ./en
+        language: en

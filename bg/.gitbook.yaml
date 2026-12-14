@@ -1,0 +1,6 @@
+# Content of the "bg" language variant; the site is configured in /gitbook-docs.yaml
+root: ./
+
+structure:
+  readme: README.md
+  summary: SUMMARY.md

@@ -1,0 +1,17 @@
+## Chapter 3 – File System and Files
+
+- [Files](01_files.md)
+- [File Systems and Namespaces](02_filesystem.md)
+- [Working with Files in C](03_working_with_files.md)
+- [Buffered vs Unbuffered Streams](04_streams.md)
+- [Library for Working with Files](05_unistd.md)
+- [Opening and Closing a File](06_openclose.md)
+- [Reading File Contents](07_readfile_intro.md)
+- [Reading and Printing a File](08_readfile.md)
+- [Writing to a File](09_writefile_intro.md)
+- [Writing Sentences to a File](10_writefile.md)
+- [Seeking in Files and Sparse Files](11_sparse_files.md)
+- [Create a File with a Hole](12_makesparse.md)
+- [File Locking](13_lockfile_intro.md)
+- [Locking and Writing to a File](14_lockfile.md)
+- [File Handling Exercise](15_files_exercise.md)

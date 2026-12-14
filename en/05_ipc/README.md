@@ -1,0 +1,16 @@
+## Chapter 5 – Inter-Process Communication
+
+- [Inter-Process Communication Methods](01_ipc_methods.md)
+- [Signals](02_signals.md)
+- [Most Important Signals](03_signals_list.md)
+- [Signal Management](04_signals_management.md)
+- [Signal Handling](05_signal_handler.md)
+- [Waiting for Signals](06_signal_wait.md)
+- [Examining Signals](07_strsignal.md)
+- [Displaying Signal Information](08_signal_info.md)
+- [Reentrancy](09_reentrantcy.md)
+- [Anonymous and Named Pipes](10_pipes.md)
+- [Working with Pipes](11_pipes_routines.md)
+- [Using Anonymous Pipes](12_pipe_message.md)
+- [Using Named Pipes](13_pipe_chat.md)
+- [Inter-Process Communication Exercise](14_ipc_examples.md)
