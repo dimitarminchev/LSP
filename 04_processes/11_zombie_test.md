@@ -1,11 +1,6 @@
 ## Zombie Game
 
-Define a signal handler for terminating execution.
-Initialize variables for using the signal handler.
-Set action for **SIGCHLD**, exit on error.
-Do the following 10 times: create a child process and save its identifier (**pid**).
-The parent process prints the identifier of the child process.
-The child process prints a message and exits.
+Define a signal handler for terminating execution. Initialize variables for using the signal handler. Set an action for **SIGCHLD**, and exit on error. Do the following 10 times: create a child process and save its identifier (**pid**). The parent process prints the identifier of the child process. The child process prints a message and exits.
 
 ### zombie-test.c
 ```c
@@ -40,4 +35,10 @@ int main (int argc, char *argv[])
     while (1) sleep(1);
     return 0;
 }
+```
+
+Compile and run the program:
+```
+gcc zombie-test.c -o zombie-test
+./zombie-test
 ```

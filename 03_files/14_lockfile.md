@@ -1,11 +1,6 @@
-## Lock and Write There
+## Locking and Writing to a File
 
-Open for writing or create **./testlocks.txt**. 
-While locking 64 bytes from **offset** is unsuccessful: get and print information about the locking process and move **offset** by another 64 bytes. 
-Move **offset** bytes from the beginning of the file and write information about the current process. 
-Wait for the **Enter** key to be pressed. 
-Unlock the 64 locked bytes, output an error on failure. 
-Close the file. 
+Open for writing or create **./testlocks.txt**. While locking 64 bytes from **offset** is unsuccessful: get and print information about the locking process and move **offset** by another 64 bytes. Move to **offset** bytes from the beginning of the file and write the information about the current process. Wait for the **Enter** key to be pressed. Unlock the 64 locked bytes, and print an error on failure. Close the file.
 
 ### lockfile.c
 ```c
@@ -19,7 +14,7 @@ int main(int argc, char * argv[])
   memset(str, 32, 64);
   struct flock fi;
   sprintf(str, "Stored by process %i", getpid());
-  int fd = open("testlocks.txt", O_RDWR|O_CREAT);
+  int fd = open("testlocks.txt", O_RDWR | O_CREAT, 0644);
   fi.l_type = F_WRLCK;
   fi.l_whence = SEEK_SET;
   fi.l_start = 0;
@@ -36,7 +31,13 @@ int main(int argc, char * argv[])
   write(fd, str, strlen(str));
   getchar();
   fi.l_type = F_UNLCK;
-  if (fcntl(fd, F_SETLK, &fi) == -1) printf("ERROR while blocking!\n");
+  if (fcntl(fd, F_SETLK, &fi) == -1) printf("ERROR while unlocking!\n");
   close(fd);
 } 
+```
+
+Compile and run the program:
+```
+gcc lockfile.c -o lockfile
+./lockfile
 ```

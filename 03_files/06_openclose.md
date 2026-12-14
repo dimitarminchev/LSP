@@ -1,10 +1,6 @@
 ## Opening and Closing a File
-- Initialize the variables
-- Open the file for read-only and get a file descriptor
-- If the file descriptor is -1, print an error message
-- Otherwise, print the value of the file descriptor
-- Close the file
-- If closing fails, output an error message
+
+Initialize the variables. Open the file for reading only and get a file descriptor. If the file descriptor is -1, print an error message. Otherwise, print the value of the file descriptor. Close the file. If closing fails, print an error message.
 
 ### openclose.c
 ```c
@@ -26,4 +22,10 @@ int main(int argc, char * argv[])
     if (close (fd) == -1)
         printf("ERROR closing the file!\n");
 }
+```
+
+Compile and run the program:
+```
+gcc openclose.c -o openclose
+./openclose
 ```

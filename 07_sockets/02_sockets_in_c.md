@@ -1,6 +1,6 @@
 ## Working with Sockets in C
 
-| method                           | description                                                      |
+| Method                           | Description                                                      |
 |----------------------------------|------------------------------------------------------------------|
 | socket ()                        | creates an endpoint for communication                            |
 | bind ()                          | binds a name to a socket                                         |
@@ -10,5 +10,5 @@
 | listen ()                        | listens for connections on a socket                              |
 | accept ()                        | accepts a connection on a socket                                 |
 | connect ()                       | initiates a connection on a socket                               |
-| htons ()                         | converts unsigned short integer to network byte order            |
+| htons ()                         | converts an unsigned short integer to network byte order         |
 | gethostbyname ()                 | returns a structure of type hostent for the given host name      |

@@ -1,12 +1,6 @@
-## Example: synchronization using a semaphore
+## Example of Synchronization Using a Semaphore
 
-- Declare a semaphore (`sem`)
-- Declare the balance variable and initialize it to 1000
-- Define the thread function that handles the argument and releases the semaphore
-- Initialize the semaphore with value zero (meaning: busy)
-- Start the first thread, passing the deposit amount (`deposit_amount`)
-- Start the second thread, passing the deposit amount (`deposit_amount`)
-- Wait for both threads to finish and destroy the semaphore
+We declare a semaphore (_Variable: sem_). We declare a balance (_Variable: balance_) and initialize it with 1000. We define a thread function that acquires the semaphore, processes the argument and releases the semaphore. We initialize the semaphore with the value 1 (_meaning: free_). We start the first thread and pass it the deposit amount (_Variable: deposit_amount_). We start the second thread and pass it the deposit amount (_Variable: deposit_amount_). We wait for both threads to finish their work and destroy the semaphore.
 
 ### thread-sync-semaphore.c
 ```c
@@ -25,14 +19,15 @@ int balance = 1000;
 void *deposit(void *arg)
 {
   // Critical Section
-  sem_post(&sem);
+  sem_wait(&sem);
 
   int deposit_amount = *(int *)arg;
   balance += deposit_amount;
   printf("Balance: $%i\n", balance);
 
-  sem_wait(&sem);
+  sem_post(&sem);
   // End of Critical Section
+  return NULL;
 }
 
 // Main Function
@@ -43,17 +38,17 @@ int main(int argc, char *argv[])
   int deposit_amount = 200;
 
   // Semaphore Initialization
-  sem_init(&sem, 0, 0);
+  sem_init(&sem, 0, 1);
 
   // Create Thread
   result = pthread_create(&thread1, NULL, &deposit, &deposit_amount);
-  if(result == -1)
+  if(result != 0)
   {
     printf("Error creating thread one.\n");
     return EXIT_FAILURE; // -1
   }
   result = pthread_create(&thread2, NULL, &deposit, &deposit_amount);
-  if(result == -1)
+  if(result != 0)
   {
     printf("Error creating thread two.\n");
     return EXIT_FAILURE; // -1
@@ -70,8 +65,8 @@ int main(int argc, char *argv[])
 }
 ```
 
-Compile the program and link with pthreads:
-
+Compile and run the program, explicitly instructing the compiler to use the threads library:
 ```
 gcc thread-sync-semaphore.c -o thread-sync-semaphore -lpthread
+./thread-sync-semaphore
 ```

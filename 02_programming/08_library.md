@@ -2,11 +2,11 @@
 
 Libraries represent a collection of compiled objects in a single file.
 
-Their advantages are: **reusability of components** (_using one shared library takes up less disk space_), **version management** (old and new versions coexist simultaneously on one Linux system), **component specialization** (_developers can focus their core competency in one library_).
+Their advantages are: **reusability of components** (using one shared library takes up less disk space), **version management** (old and new versions coexist simultaneously on one Linux system), **component specialization** (developers can focus their core competency in one library).
 
-The types of libraries are: **static** (_object code in a linked library, which becomes part of the application_) and **dynamic** (_shared objects, dynamically linked at runtime_).
+The types of libraries are: **static** (object code in a linked library, which becomes part of the application) and **dynamic** (shared objects, dynamically linked at runtime).
 
-### Structure of a library
+### Library Structure
 
 The figure below shows a sample structure of a library:
 
@@ -23,10 +23,9 @@ mkdir libexample/bin
 mkdir libexample/bin/static
 mkdir libexample/bin/shared
 ```
-Reference:
-[Creating a shared and static library with the gnu compiler gcc]( https://renenyffenegger.ch/notes/development/languages/C-C-plus-plus/GCC/create-libraries/index)
+Source: [Creating a shared and static library with the gnu compiler gcc](https://renenyffenegger.ch/notes/development/languages/C-C-plus-plus/GCC/create-libraries/index)
 
-### Library files
+### Library Files
 
 In the folder `libexample/src/addlib/`, create a file `add.c` with the following content:
 ```c

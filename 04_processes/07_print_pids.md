@@ -1,10 +1,6 @@
 ## Print Process IDs
 
-- Initialize the functions and variables.
-- Create a child process and save its identifier (**pid**).
-- If the value of **pid** is positive, then the parent process is running. Print the identifier of the parent process and **ppid**.
-- If the value of **pid** is zero, then the child process is running. Print the identifier of the child process and **ppid**.
-- If the value of **pid** is -1, then an error has occurred. Output an appropriate message and exit.
+Initialize the functions and variables. Create a child process and save its identifier (**pid**). If the value of **pid** is positive, then the parent process is running. Print the identifier of the parent process and **ppid**. If the value of **pid** is zero, then the child process is running. Print the identifier of the child process and **ppid**. If the value of **pid** is -1, then an error has occurred. Print an appropriate message and exit.
 
 ### print-pids.c
 ```c
@@ -38,4 +34,10 @@ int main(int argc, char* argv[])
    }
    return EXIT_SUCCESS;
 }
+```
+
+Compile and run the program:
+```
+gcc print-pids.c -o print-pids
+./print-pids
 ```

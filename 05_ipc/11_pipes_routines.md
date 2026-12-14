@@ -5,10 +5,10 @@
 int pipe(int pipefd[2]);
 ```
 
-**pipe()** - creates an anonymous pipe.  
+**pipe()** - creates an anonymous pipe.
 - The **pipefd** array is used to return two file descriptors pointing to the ends of the pipe.
-- **pipefd[0]** refers to the read end of the pipe
-- **pipefd[1]** refers to the write end of the pipe.
+- **pipefd[0]** is the read end of the pipe.
+- **pipefd[1]** is the write end of the pipe.
 
 ```c
 #include <sys/types.h>
@@ -16,5 +16,5 @@ int pipe(int pipefd[2]);
 int mkfifo(const char *pathname, mode_t mode);
 ```
 
-**mkfifo**() - creates a named pipe (**FIFO**).
-- **mode** specifies the permissions for the **FIFO** structure. It is modified by the **umask** method in the usual way: the permissions of the created file are (**mode & ~umask**).
+**mkfifo()** - creates a named pipe (**FIFO**).
+- **mode** specifies the permissions for the **FIFO** structure. They are modified by the process's **umask** in the usual way: the permissions of the created file are (**mode & ~umask**).

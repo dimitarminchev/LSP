@@ -1,13 +1,6 @@
 ## Network Socket Client
 
-Check input arguments, exit on error.
-Open an INET, STREAM socket, exit on error.
-Get the server host name, exit on error.
-Configure and connect the socket to the server address and port, exit on error.
-Display on screen that you are waiting for input and read a new text line from the keyboard.
-Send the entered text to the socket.
-Read a response from the socket and print it.
-Close the socket.
+Check the input arguments, and exit on error. Open an **AF_INET**, **SOCK_STREAM** socket, and exit on error. Get the server host information by its IP address, and exit on error. Configure and connect the socket to the server address and port, and exit on error. Display that you are waiting for input, and read a new text line from the keyboard. Send the entered text to the socket. Read the response from the socket and print it. Close the socket.
 
 ### network-socket-client.c
 ```c
@@ -29,7 +22,7 @@ int main(int argc, char ** argv)
   if (argc != 3)
   {
     printf("Usage: %s <ip_address> <port_number>\n", argv[0]);
-    return EXIT_FAILURE; // return -1;
+    return EXIT_FAILURE; // -1
   }
 
   // Socket Create
@@ -37,7 +30,7 @@ int main(int argc, char ** argv)
   if (sock < 0)
   {
     printf("Socket Create Error: %d\n", errno);
-    return EXIT_FAILURE; // return -1;
+    return EXIT_FAILURE; // -1
   }
   
   // Server IP Address
@@ -47,20 +40,20 @@ int main(int argc, char ** argv)
   if (server == NULL)
   {
     printf("Host Not Found Error: %d\n", errno);
-    return EXIT_FAILURE; // return -1;
+    return EXIT_FAILURE; // -1
   }
   
   // Server Address
   struct sockaddr_in serv_addr;
   memset((char *) &serv_addr, 0, sizeof(serv_addr));
   serv_addr.sin_family = AF_INET;
-  strncpy((char *)&serv_addr.sin_addr.s_addr, (char *)server->h_addr, server->h_length);
+  memcpy(&serv_addr.sin_addr.s_addr, server->h_addr, server->h_length);
   serv_addr.sin_port = htons(atoi(argv[2]));
   
   // Socket Connect
   if (connect(sock, (const struct sockaddr *) &serv_addr, sizeof(serv_addr)) < 0)
   {
-    printf("Socket Connect Error: %d", errno);
+    printf("Socket Connect Error: %d\n", errno);
     return EXIT_FAILURE; // -1
   }
   
@@ -75,6 +68,13 @@ int main(int argc, char ** argv)
   printf("Received: %s\n",buf);
 
   close(sock);
-  return EXIT_SUCCESS; // return 0;
+
+  return EXIT_SUCCESS; // 0
 }
+```
+
+Compile and run the program:
+```
+gcc network-socket-client.c -o network-socket-client
+./network-socket-client 46.10.253.12 5000
 ```

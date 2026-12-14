@@ -1,12 +1,6 @@
-## Thread exit example
+## Thread Exit Example
 
-- Define an exit function that frees the allocated memory
-- Define the thread function: disable thread cancellation
-- Allocate 1K of memory and print a message
-- Add a thread cleanup handler, passing the allocated memory as a parameter
-- Re-enable thread cancellation
-- Print 5 messages over 5 seconds
-- Call and execute the thread cleanup handler
+We define a cleanup function that frees the allocated memory. We define the thread function: we disable thread cancellation; we allocate 1K of memory and print a message; we add a cleanup handler for the thread exit, passing it the allocated memory as a parameter; we enable thread cancellation; we print 5 messages over 5 seconds; we pop and execute the cleanup handler.
 
 ### thread-clean-exit.c
 
@@ -20,7 +14,7 @@
 void thread_cleanup_handler(void *arg)
 {
   free(arg);
-  printf("Freed %i bytes accolated memory.\n", MEM_SIZE);
+  printf("Freed %i bytes allocated memory.\n", MEM_SIZE);
 }
 // Thread Handler Function
 void *thread_handler(void * arg)
@@ -31,7 +25,7 @@ void *thread_handler(void * arg)
   void *mem = malloc(MEM_SIZE);
   printf("Allocated %i bytes memory.\n", MEM_SIZE);
 
-  // Attach Thread Cleanup Hanler
+  // Attach Thread Cleanup Handler
   pthread_cleanup_push(thread_cleanup_handler, mem);
 
   // End of Critical Section
@@ -45,13 +39,14 @@ void *thread_handler(void * arg)
 
   // Execute Thread Cleanup Handler
   pthread_cleanup_pop(1);
+  return NULL;
 }
 // Main Function
 int main(int argc, char *argv[])
 {
   pthread_t thread;
   int result = pthread_create(&thread, NULL, thread_handler, NULL);
-  if(result == -1)
+  if(result != 0)
   {
     printf("Error creating thread!\n");
     return EXIT_FAILURE; // -1
@@ -61,8 +56,8 @@ int main(int argc, char *argv[])
 }
 ```
 
-Compile the program with an explicit instruction to link the pthreads library:
-
+Compile and run the program, explicitly instructing the compiler to use the threads library:
 ```
 gcc thread-clean-exit.c -o thread-clean-exit -lpthread
+./thread-clean-exit
 ```

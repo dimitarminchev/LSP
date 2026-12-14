@@ -1,10 +1,6 @@
 ## Execute and Print Status
 
-Check if we have enough arguments.
-Create a child process and save its identifier (pid).
-The parent process waits for the child process and exits on error.
-On success, the termination status is printed.
-The child process executes the command in the arguments.
+Check if we have enough arguments. Create a child process and save its identifier (**pid**). The parent process waits for the child process and exits on error. On success, the termination status is printed. The child process executes the command given in the arguments.
 
 ### exec-stat.c
 ```c
@@ -40,4 +36,10 @@ int main(int argc, char * argv[])
    }
    return EXIT_SUCCESS;
 }
+```
+
+Compile and run the program:
+```
+gcc exec-stat.c -o exec-stat
+./exec-stat fork
 ```

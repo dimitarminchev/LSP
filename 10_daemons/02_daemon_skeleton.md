@@ -1,14 +1,14 @@
-## Daemon skeleton
+## Daemon Skeleton
 
-Steps typically required to daemonize a process:
+Steps required to daemonize a process:
 
-1. Fork the parent process (`fork`) and let the parent exit; the child continues to run in the background.
-2. Create a new session and become session leader (`setsid`). The calling process becomes the leader of a new session and process group and is disassociated from the controlling terminal (CTTY).
-3. Catch and handle (or ignore) signals as needed.
-4. Fork again (`fork`) and let the parent exit to ensure the daemon cannot reacquire a controlling terminal (only session leaders can acquire a controlling TTY).
-5. Change the working directory (`chdir`) to a safe location (commonly `/`).
-6. Set an appropriate file mode creation mask (`umask`).
-7. Close all open file descriptors inherited from the parent (`close`).
+1. Fork the parent process (_We use: **fork**_) and let it terminate. Since the parent process has terminated, the child process continues to run in the background.
+2. Create a new session (_We use: **setsid**_). The calling process becomes the leader of the new session and the leader of the new process group. The process is now detached from its controlling terminal (CTTY).
+3. Catch the signals by ignoring and/or handling them.
+4. Fork again (_We use: **fork**_) and let the parent process terminate to ensure that the process is no longer a session leader. (_Only session leaders can acquire a controlling terminal (TTY) again._)
+5. Change the working directory of the daemon (_We use: **chdir**_), usually to **/**.
+6. Change the file mode creation mask according to the needs of the daemon (_We use: **umask**_).
+7. Close all open file descriptors that may have been inherited from the parent process (_We use: **close**_).
 
 ### daemonize.c
 ```c
@@ -99,6 +99,17 @@ int main()
 
     return EXIT_SUCCESS;
 }
+```
+
+Compile and run the program:
+```
+gcc daemonize.c -o daemonize
+./daemonize
+```
+
+The daemon writes its messages to the system log:
+```
+journalctl -t firstdaemon
 ```
 
 ### Sources

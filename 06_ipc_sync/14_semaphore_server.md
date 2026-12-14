@@ -1,13 +1,6 @@
 ## Semaphore Server
 
-- Set up 2 semaphores - the first indicates that the server should read, the second for the client
-- Create **semaphore-server**, exit on error
-- Allocate and attach the shared memory and write "Hello!"
-- Release the client's semaphore
-- While the current message is not "q":
-- Request the server semaphore resource
-- If the current message is not "q", write "Ok!" to memory and release the client.
-- Detach and remove the shared memory and semaphores
+Use 2 semaphores: the first indicates that the server should read, and the second that the client should read. Generate a key from the file **semaphore-server**, and exit on error. Allocate and attach the shared memory and write **"Hello!"** to it. Release the client's semaphore. While the current message is not **"q"**: request the server semaphore resource; if the current message is not **"q"**, write **"Ok!"** to the memory and release the client. Detach and remove the shared memory and the semaphores.
 
 ### semaphore-server.c
 ```c
@@ -26,21 +19,21 @@ int main(int argc, char ** argv)
   if (key == -1)
   {
      printf("Error ftok.\n");
-     return EXIT_FAILURE;
+     return EXIT_FAILURE; // -1
   }
 
   int shmid = shmget(key, sizeof(struct memory_block), 0666 | IPC_CREAT);
   if(shmid == -1)
   {
     printf("Error shmget.\n");
-    return EXIT_FAILURE;
+    return EXIT_FAILURE; // -1
   }
 
-  int semid = semget(key, 3, 0666|IPC_CREAT);
+  int semid = semget(key, 2, 0666 | IPC_CREAT);
   if(semid == -1)
   {
     printf("Error semget.\n");
-    return EXIT_FAILURE;
+    return EXIT_FAILURE; // -1
   }
 
   struct sembuf buf[2];
@@ -72,6 +65,13 @@ int main(int argc, char ** argv)
   shmdt((void *) mb);
   shmctl(shmid, IPC_RMID, 0);
   semctl(semid, 2, IPC_RMID);
-  return EXIT_SUCCESS;
+
+  return EXIT_SUCCESS; // 0
 }
+```
+
+Compile and run the program:
+```
+gcc semaphore-server.c -o semaphore-server
+./semaphore-server
 ```

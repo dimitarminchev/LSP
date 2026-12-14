@@ -1,13 +1,17 @@
-## Library Example
+## Testing the Library
+In the `libexample/` folder, create a file `test.c` using the command:
+```
+nano test.c
+```
 
-In the `libexample/` folder, create a file `test.c` with the following content:
+### test.c
 ```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <dlfcn.h>
 int main()
 {
-        // Load the dinamic library:
+        // Load the dynamic library:
         void* lib_add = dlopen("bin/shared/libadd.so",  RTLD_LAZY | RTLD_GLOBAL);
 
         // Declare the function pointers:
@@ -27,9 +31,13 @@ int main()
 }
 ```
 
-Compile and run the test program using the commands:
+Compile the test program using the command:
 ```
 gcc test.c -ldl -o test
+```
+
+Run the test program using the command:
+```
 ./test
 ```
 

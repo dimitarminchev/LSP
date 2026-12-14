@@ -1,37 +1,38 @@
 ## Linux Basics Exercise
-Practice the materials from the topic by completing the tasks presented below. 
 
-### 1. FTP 
-Using the program **FileZilla**, establish a remote connection to the working server at address **46.10.253.12**. 
-Upload the file **LSPp1.pdf** to the user's home folder, which you can download from the Internet at the address **[https://github.com/dimitarminchev/LSP/presentations/01_Linux_Basics.pdf](https://github.com/dimitarminchev/LSP/blob/master/presentations/01_Linux_Basics.pdf)**. 
+Practice the materials from the topic by completing the tasks presented below.
 
-For the username and password, use those provided by the instructor. 
-Alternatively, you can log in with the username **students** and password **password123**. 
+### 1. SSH
 
-### 2. SSH 
-Using the program **putty**, establish a remote connection to the working server at address **46.10.253.12**. 
+Using the program **PuTTY**, establish a remote connection to the working server at address **46.10.253.12**. For the username and password, use those provided by the instructor. Alternatively, you can log in with the username **students** and password **password123**.
 
-For the username and password, use those provided by the instructor. 
-Alternatively, you can log in with the username **students** and password **password123**.
+### 2. FTP
 
-## 3. Terminal
-1. Check if the file **LSPp1.pdf** is present in the user's home folder.
-2. Change your password.
-3. In your home folder **~**, create a new folder **exercises** for the exercises and a subdirectory **day01** in it for this lecture.
-4. Go to the last folder **day01** and create a file **listing.txt** there, which contains a list of files from the folder **/sbin**.
-5. Open the last file with the text editor **nano** and add your names at the beginning.
-6. In your home directory, create a link to the directory **/home/students/**.
+Using the program **FileZilla**, establish a remote connection to the working server at address **46.10.253.12**. Upload the file **basic-text.pdf** to the user's home folder. You can download it from the Internet at the address **[https://sample-files.com/downloads/documents/pdf/basic-text.pdf](https://sample-files.com/downloads/documents/pdf/basic-text.pdf)**. For the username and password, use those provided by the instructor. Alternatively, you can log in with the username **students** and password **password123**.
 
-Example:
+### 3. Terminal
+
+- Start by changing your password;
+- Go to the home folder **~** of the current user;
+- Create a new folder **chapter1** for the exercises from this lecture;
+- Go to the folder **chapter1**;
+- Download the file **basic-text.pdf** from the Internet;
+- Check if the file **basic-text.pdf** is present in the folder;
+- Create a file **listing.txt**, which contains a list of the files from the folder **/sbin**;
+- Open the last file with the text editor **nano** and add your names at the beginning of the file;
+- Create a link to the directory **/home/students/**.
+
+Sample sequence of terminal commands for the user **students**:
+
 ```
-ls /home/students/LSPp1.pdf 
 passwd
 cd ~
-mkdir exercises
-mkdir exercises/day01
-cd exercises/day01/
-ls -l /sbin/ > listing.txt
-nano listing.txt
+mkdir /home/students/chapter1
+cd /home/students/chapter1
+wget https://sample-files.com/downloads/documents/pdf/basic-text.pdf
+ls /home/students/chapter1/basic-text.pdf
+ls -l /sbin/ > /home/students/chapter1/listing.txt
+nano /home/students/chapter1/listing.txt
 cd ~
 ln -s /home/students/ shared
 ```

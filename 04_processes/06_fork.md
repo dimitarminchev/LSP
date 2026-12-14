@@ -10,7 +10,7 @@ pid_t getppid(void);
 
 - A successful call to **fork()** creates a new process, identical in almost all aspects to the calling process.
 - The parent process receives the identifier (**pid**) of the child process, and the child process receives zero.
-- On error and the child process is not created, **fork()** returns -1 and the error (**errno**) can be:
+- On error, the child process is not created, **fork()** returns -1, and the error (**errno**) can be:
 
 | Error  | Description                                                                               |
 | ------ | ----------------------------------------------------------------------------------------- |
@@ -31,7 +31,7 @@ int main(int argc, char * argv[])
    if(pid == -1)
    {
       printf("Error forking a process!\n");
-      return EXIT_FAILURE; // -1
+      return EXIT_FAILURE; // return -1
    }
    else if(pid == 0)
    {
@@ -41,9 +41,14 @@ int main(int argc, char * argv[])
    {
       printf("Parent process!\n");
    }
-   return EXIT_SUCCESS; // 0
+   return EXIT_SUCCESS; // return 0
 }
 ```
 
-More information:
-[Linux Programming](https://www.slideshare.net/EmertxeSlides/linux-programming-36666547)
+Compile and run the program:
+```
+gcc fork.c -o fork
+./fork
+```
+
+More information: [Linux Programming](https://www.slideshare.net/EmertxeSlides/linux-programming-36666547)

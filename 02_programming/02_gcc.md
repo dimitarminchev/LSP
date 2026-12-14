@@ -6,5 +6,4 @@
 
 ![02_gcc.png](02_gcc.png) 
 
-Reference: 
-[https://en.wikipedia.org/wiki/GNU_Compiler_Collection](https://en.wikipedia.org/wiki/GNU_Compiler_Collection)
+More information: [https://en.wikipedia.org/wiki/GNU_Compiler_Collection](https://en.wikipedia.org/wiki/GNU_Compiler_Collection)

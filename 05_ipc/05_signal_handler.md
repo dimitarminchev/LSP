@@ -1,10 +1,6 @@
 ## Signal Handling
 
-- Define the signal handler function for **SIGTERM**
-- Initialize a signal with only **SIGHUP** included and block signal handling
-- Set an event handler for **SIGTERM**
-- Print the process identifier (**pid**)
-- Enter an infinite loop
+Define a signal handler function for **SIGINT**. Initialize an empty signal set. Set the function as the handler of the **SIGINT** signal (**Ctrl+C**). Print the process identifier (**pid**). Enter an infinite loop.
 
 ### signal-handler.c
 ```c
@@ -17,7 +13,7 @@
 void signal_handler(int i)
 {
    printf ("Terminating\n");
-   exit(EXIT_SUCCESS); // 1
+   exit(EXIT_SUCCESS); // 0
 }
 
 // Main Program
@@ -27,6 +23,7 @@ int main(int argc, char ** argv)
    struct sigaction sa;
    sigset_t newset;
    sigemptyset(&newset);
+   sa.sa_mask = newset;
    sa.sa_flags = 0;
    sa.sa_handler = signal_handler;
    sigaction(SIGINT, &sa, NULL); // Ctrl+C
@@ -40,4 +37,10 @@ int main(int argc, char ** argv)
 
    return EXIT_FAILURE; // -1
 }
+```
+
+Compile and run the program:
+```
+gcc signal-handler.c -o signal-handler
+./signal-handler
 ```

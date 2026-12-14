@@ -1,6 +1,6 @@
-## Execute
+## Run the Executable Program
 
-To start the executable program, use the following command line:
+To run the executable program, use the following command:
 
 ```
 ./first

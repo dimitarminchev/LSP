@@ -1,8 +1,6 @@
 ## File Socket Client
 
-Open a Unix datagram socket, on error print a message and exit the program. 
-Set the server socket name structure to **socket.file**. 
-Send a message to the server and close the socket. 
+Open a Unix datagram socket; on error, print a message and exit the program. Set the file name **socket.file** in the server address structure. Send a message to the server and close the socket.
 
 ### file-socket-client.c
 ```c
@@ -23,7 +21,7 @@ int main(int argc, char ** argv)
   if(sock < 0)
   {
     printf("Error socket.\n");
-    return EXIT_FAILURE;
+    return EXIT_FAILURE; // -1
   }
 
   struct sockaddr server;
@@ -35,6 +33,12 @@ int main(int argc, char ** argv)
   sendto(sock, buf, strlen(buf), 0, &server, strlen(server.sa_data) + sizeof(server.sa_family));
 
   close(sock);
-  return EXIT_SUCCESS;
+  return EXIT_SUCCESS; // 0
 }
+```
+
+Compile and run the program:
+```
+gcc file-socket-client.c -o file-socket-client
+./file-socket-client
 ```

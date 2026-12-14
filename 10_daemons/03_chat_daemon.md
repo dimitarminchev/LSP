@@ -1,5 +1,6 @@
-## Chat daemon
-This example demonstrates a simple chat server that uses sockets and runs as a background daemon.
+## Chat Daemon
+
+The following program demonstrates a chat client-server application that uses sockets and runs in the background as a daemon.
 
 ### chat-daemon.c
 
@@ -136,38 +137,46 @@ void * handle_client(void * arg) {
 
 // Daemonize
 static void daemonize() {
-  // Fork off the parent process 
+  // Fork off the parent process
   pid_t pid = fork();
 
-  // An error occurred 
+  // An error occurred
   if (pid < 0) exit(EXIT_FAILURE);
 
-  // Success: Let the parent terminate 
+  // Success: Let the parent terminate
   if (pid > 0) exit(EXIT_SUCCESS);
 
-  // On success: The child process becomes session leader 
+  // On success: The child process becomes session leader
   if (setsid() < 0) exit(EXIT_FAILURE);
 
-  // Catch, ignore and handle signals 
+  // Catch, ignore and handle signals
   signal(SIGCHLD, SIG_IGN);
   signal(SIGHUP, SIG_IGN);
 
   // Fork off for the second time
   pid = fork();
 
-  // An error occurred 
+  // An error occurred
   if (pid < 0) exit(EXIT_FAILURE);
 
-  // Success: Let the parent terminate 
+  // Success: Let the parent terminate
   if (pid > 0) exit(EXIT_SUCCESS);
 
-  // Set new file permissions 
+  // Set new file permissions
   umask(0);
-  int stdiofd = open("/dev/null", O_RDWR);
-  dup(stdiofd);
-  dup(stdiofd);
 
-  // Open the log file 
+  // Change the working directory to the root directory
+  if (chdir("/") < 0) exit(EXIT_FAILURE);
+
+  // Redirect standard input, output and error to /dev/null
+  close(STDIN_FILENO);
+  close(STDOUT_FILENO);
+  close(STDERR_FILENO);
+  int stdiofd = open("/dev/null", O_RDWR); // 0
+  dup(stdiofd); // 1
+  dup(stdiofd); // 2
+
+  // Open the log file
   openlog("chat-daemon", LOG_PID, LOG_DAEMON);
 }
 
@@ -231,15 +240,20 @@ int main(int argc, char * argv[]) {
 }
 ```
 
-### Running the chat daemon
+### Running the Chat Daemon
 
-Server:
+Compile and run the server, explicitly instructing the compiler to use the threads library:
 ```
 gcc chat-daemon.c -o chat-daemon -lpthread
 ./chat-daemon 5005
 ```
 
-Clients:
+Connect clients to the server (_for example from other terminals_), replacing **127.0.0.1** with the IP address of the server:
 ```
-nc 46.10.253.12 5005
+nc 127.0.0.1 5005
+```
+
+The daemon writes its messages to the system log:
+```
+journalctl -t chat-daemon
 ```

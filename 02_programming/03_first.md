@@ -1,6 +1,6 @@
 ## Source Code
 
-Using the text editor **nano**, write the source program code in the file **first.c**.
+Using the text editor **nano**, write the source code in the file **first.c**:
 
 ```c
 #include<stdio.h>

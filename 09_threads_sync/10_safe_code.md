@@ -1,9 +1,9 @@
-## Thread-safe code
+## Thread-Safe Code
 
-`Thread-safe code` means that functions may be called by multiple threads safely.
+**Thread-safe code** means that functions can be safely called simultaneously by multiple threads.
 
-This implies there are no static or global variables that other threads can corrupt or read concurrently. If static or global variables are used, either protect them with mutexes or rewrite the functions to avoid using shared state.
+This means that there are no static or global variables that other threads can corrupt or read simultaneously. If static or global variables are used, they must be protected with mutexes, or the functions must be rewritten so that they do not use these variables.
 
-In C, local variables are allocated on the stack. Therefore any function that does not use static data or other shared resources is thread-safe.
+In C, local variables are allocated on the stack. Therefore, any function that does not use static data or other shared resources is thread-safe.
 
-Functions that are not thread-safe should only be used by one thread at a time in the program, and the program must ensure exclusive access.
+Functions that are not thread-safe can be used by only one thread at a time, and the program must guarantee exclusive access to them.

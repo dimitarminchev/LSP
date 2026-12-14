@@ -1,4 +1,4 @@
-## Defining Common Data
+## Defining the Common Data
 
 - Define **KEY** for the unique identification number of the queue.
 - Define **MAXLEN** for the maximum message length.

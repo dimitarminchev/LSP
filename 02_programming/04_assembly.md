@@ -1,4 +1,4 @@
-## Assembly
+## Compile to Assembly
 
 Using the **gcc** compiler, compile to **assembly** by executing the following command:
 

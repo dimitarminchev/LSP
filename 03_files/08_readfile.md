@@ -1,12 +1,6 @@
 ## Reading and Printing a File
 
-Initialize the variables.
-Open the file **readfile.c**, print an error if there's a problem.
-While reading from the file returns a length different from 0.
-If the length is -1 and the error is **EINTR**, try to read again.
-If the length is -1 and the error is not **EINTR**, output an error and stop.
-Otherwise, print the buffer.
-Close the file, print an error if there's a problem.
+Initialize the variables. Open the file **readfile.c**, and print an error if there is a problem. While reading from the file returns a length different from 0: if the length is -1 and the error is **EINTR**, try to read again; if the length is -1 and the error is not **EINTR**, print an error and stop; otherwise, print the buffer. Close the file, and print an error if there is a problem.
 
 ### readfile.c
 ```c
@@ -33,6 +27,7 @@ int main(int argc, char *argv[])
             printf("ERROR reading the file!\n");
             break;
         }
+        buf[len] = 0;
         printf("%s", buf);
     }
     if (close(fd) == -1)
@@ -42,4 +37,10 @@ int main(int argc, char *argv[])
     }
     return 0;
 }
+```
+
+Compile and run the program:
+```
+gcc readfile.c -o readfile
+./readfile
 ```

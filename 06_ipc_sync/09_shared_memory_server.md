@@ -1,13 +1,6 @@
-## Memory Server
+## Shared Memory Server
 
-Create **./shared-memory-server**, exit on error. 
-Allocate shared memory. 
-Configure the client's memory and write the message **"Hello!"** to it. 
-While the current message is not "q". 
-Lock the memory for the server, set the client's turn. 
-Wait if the client is using the memory. 
-If the client has processed the last message - indicate that the server has processed the current message, print the message from the client and return **"Ok!"** remove the server lock. 
-Remove the shared memory.
+Generate a key from the file **./shared-memory-server** (**ftok()**), and exit on error. Allocate shared memory. Initialize the memory by giving the turn to the client, and write the message **"Hello"** to it. While the current message is not **"q"**: lock the memory for the server and give the turn to the client; wait while the client is using the memory; if the client has processed the last message, mark that the server has processed the current message, print the message from the client, reply with **"OK"** and release the server lock. Detach and remove the shared memory.
 
 ### shared-memory-server.c
 ```c
@@ -25,14 +18,14 @@ int main(int argc, char ** argv)
   if(key == -1)
   {
    printf("Error ftok.\n");
-   return EXIT_FAILURE;
+   return EXIT_FAILURE; // -1
   }
 
   int shmid = shmget(key, sizeof(struct memory_block), 0666 | IPC_CREAT);
   if(shmid == -1)
   {
     printf("Error shmget.\n");
-    return EXIT_FAILURE;
+    return EXIT_FAILURE; // -1
   }
 
   struct memory_block * mblock;
@@ -48,11 +41,11 @@ int main(int argc, char ** argv)
     mblock->server_lock = BUSY;
     mblock->turn = CLIENT;
     while((mblock->client_lock == BUSY) &&
-          (mblock->turn == CLIENT))
+          (mblock->turn == CLIENT));
     if(mblock->read_last == CLIENT)
     {
       mblock->read_last = SERVER;
-      printf("Sended: %s\n", mblock->string);
+      printf("Received: %s\n", mblock->string);
       if(strcmp("q\n", mblock->string) != 0)
        strcpy(mblock->string, "OK");
       mblock->server_lock = FREE;
@@ -64,4 +57,10 @@ int main(int argc, char ** argv)
   shmctl(shmid, IPC_RMID, 0);
   return EXIT_SUCCESS;
 }
+```
+
+Compile and run the program:
+```
+gcc shared-memory-server.c -o shared-memory-server
+./shared-memory-server
 ```

@@ -1,25 +1,26 @@
 ## Most Important Signals
 
-| signal                   | information                                                                                                                                                                                        | result                   |
+| Signal                   | Information                                                                                                                                                                                        | Result                   |
 |--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------|
-| SIGHUP (1)               | The process's controlling terminal is closed (most often the user has logged out).                                                                                                                 | Terminate                |
-| SIGINT (2)               | The user uses the interrupt combination Ctrl-C.                                                                                                                                                    | Terminate                |
-| SIGABRT (6)              | The abort() function sends this signal to the process that invokes it. The process then terminates and a core file is generated.                                                                   | Terminate with core dump |
-| SIGKILL (9)              | This signal is sent by the kill() system call, it exists to provide a safe way to unconditionally kill a process.                                                                                  | Terminate                |
-| SIGSEGV (11)             | This signal, whose name derives from segmentation violation, is sent to a process when it attempts invalid memory access.                                                                          | Terminate with core dump |
-| SIGTERM (15)             | This signal is sent only via kill() and allows the user to gracefully terminate a process (default action).                                                                                        | Terminate                |
+| SIGHUP (1)               | The controlling terminal of the process is closed (most often the user has logged out).                                                                                                                 | Terminate                |
+| SIGINT (2)               | The user has pressed the interrupt combination Ctrl-C.                                                                                                                                                    | Terminate                |
+| SIGABRT (6)              | The abort() function sends this signal to the process that invokes it. The process then terminates and a memory dump (core dump) is written.                                                                   | Terminate with core dump |
+| SIGKILL (9)              | This signal is sent by the kill() system call and provides a reliable way to unconditionally terminate a process.                                                                                  | Terminate                |
+| SIGSEGV (11)             | This signal, whose name derives from segmentation violation, is sent to a process when it attempts an invalid memory access.                                                                          | Terminate with core dump |
+| SIGTERM (15)             | This signal is sent by kill() (by default) and allows the user to terminate the process gracefully.                                                                                        | Terminate                |
 | SIGCHLD (17)             | When a process terminates or stops, the kernel sends this signal to the parent. The handler for this signal typically calls wait() to determine the child process identifier (pid) and exit code. | Ignored                  |
 | SIGCONT (18)             | The kernel sends this signal to a process when the process resumes after stopping (from SIGSTOP).                                                                                                  | Ignored                  |
-| SIGSTOP (19)             | This signal is sent only via kill(), it unconditionally stops a process and cannot be caught or ignored.                                                                                           | Stop                     |
-| SIGTSTP (20)             | The kernel sends this signal to all processes in the foreground group when the user uses the Ctrl-Z combination.                                                                                   | Stop                     |
+| SIGSTOP (19)             | This signal is sent only via kill(); it unconditionally stops the process and cannot be caught or ignored.                                                                                           | Stop                     |
+| SIGTSTP (20)             | The kernel sends this signal to all processes in the foreground group when the user presses the Ctrl-Z combination.                                                                                   | Stop                     |
 | SIGIO (29)               | This signal is sent when an asynchronous I/O event is generated.                                                                                                                                   | Terminate                |
-| SIGUSR1(10), SIGUSR2(12) | These signals are available for user-defined purposes; the kernel never uses them. Processes can use SIGUSR1 and SIGUSR2.                                                                          | Terminate                |
+| SIGUSR1(10), SIGUSR2(12) | These signals are intended for user-defined purposes; the kernel never uses them.                                                                          | Terminate                |
 
 ### Signals in Linux
-Execute following terminal command to view signal list:
+Execute the following command in the terminal to view the list of signals:
 ```
 kill -l
-``` 
+```
+
 Result:
 ```
  1) SIGHUP       2) SIGINT       3) SIGQUIT      4) SIGILL       5) SIGTRAP
@@ -36,11 +37,10 @@ Result:
 58) SIGRTMAX-6  59) SIGRTMAX-5  60) SIGRTMAX-4  61) SIGRTMAX-3  62) SIGRTMAX-2
 63) SIGRTMAX-1  64) SIGRTMAX
 ```
-https://dsa.cs.tsinghua.edu.cn/oj/static/unix_signal.html
+More information: [Unix Signals](https://dsa.cs.tsinghua.edu.cn/oj/static/unix_signal.html)
 
-Execute following terminal command to view signal(7) manual:
+Execute the following command in the terminal to view the signal(7) manual:
 ```
 man 7 signal
 ```
-https://man7.org/linux/man-pages/man7/signal.7.html
-
+More information: [signal(7)](https://man7.org/linux/man-pages/man7/signal.7.html)

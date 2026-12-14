@@ -1,4 +1,4 @@
-## Locking and unlocking mutexes
+## Locking and Unlocking Mutexes
 
 ```c
 #include <pthread.h>
@@ -7,8 +7,8 @@ int pthread_mutex_trylock(pthread_mutex_t *mutex);
 int pthread_mutex_unlock(pthread_mutex_t *mutex);
 ```
 
-- `pthread_mutex_lock()` is used by a thread to acquire the lock on the specified mutex variable. If the mutex is already locked by another thread, this call will block the caller until the mutex becomes available.
+- **pthread_mutex_lock()** is used by a thread to acquire a lock on the specified mutex variable. If the mutex is already locked by another thread, this call will block the calling thread until the mutex is unlocked.
 
-- `pthread_mutex_trylock()` attempts to lock the mutex but, if the mutex is already locked, returns immediately with an error code indicating the resource is busy. This can be useful to avoid deadlock situations.
+- **pthread_mutex_trylock()** will attempt to lock the mutex. However, if the mutex is already locked, the function will return immediately with the error code **EBUSY** (_busy_). This function can be useful for preventing deadlock.
 
-- `pthread_mutex_unlock()` releases the mutex when called by the owning thread. This call must be made after the thread finishes using the protected data so other threads can acquire the mutex.
+- **pthread_mutex_unlock()** will unlock the mutex if called by the owning thread. Calling this function is required after a thread has finished using the protected data, if other threads are to acquire the mutex for their work with the protected data.

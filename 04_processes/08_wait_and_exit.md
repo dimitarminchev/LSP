@@ -26,12 +26,11 @@ else if (pid == -1) {
 ```
 
 Before terminating the process, the C library performs the following steps:
-- Calls all functions registered with **atexit()** or **on_exit()**, in reverse order
-of their registration.
-- Flushes all standard open input-output streams.
+- Calls all functions registered with **atexit()** or **on_exit()**, in reverse order of their registration.
+- Flushes the buffers of all open standard input-output streams.
 - Removes all temporary files created with the **tmpfile()** function.
 
-These steps complete all the work that the process must do in user space, so **exit()** calls the system call **_exit()** to allow the kernel to handle the rest of the termination process:
+These steps complete all the work that the process must do in user space, so **exit()** calls the **_exit()** system call to allow the kernel to handle the rest of the termination process:
 
 ```c
 #include <unistd.h>
@@ -45,7 +44,7 @@ When a process finishes, the kernel sends a **SIGCHLD** signal to the parent pro
 ```c
 #include<sys/types.h>
 #include<sys/wait.h>
-pid_t wait(int status);
+pid_t wait(int *status);
 int WIFEXITED(status);
 int WIFSIGNALED(status);
 int WIFSTOPPED(status);
@@ -59,10 +58,10 @@ int WCOREDUMP(status);
 - **wait()** returns the value of the identifier (**pid**) of a child process or -1 on error.
 - If no child process has terminated, the call blocks until a child process finishes.
 - **WIFEXITED** returns true if the process terminated normally.
-- On normal termination, **WEXITSTATUS** provides the eight bits that are passed to **_exit**.
-- WIFSIGNALED returns true if a signal caused the process termination.
+- On normal termination, **WEXITSTATUS** returns the low-order eight bits of the value passed to **_exit()**.
+- **WIFSIGNALED** returns true if a signal caused the process termination.
 - In case of termination by signal, **WTERMSIG** returns the number of that signal.
-- In case of termination by signal, **WCOREDUMP** returns true if the process dumped core in response to receiving the signal.
+- In case of termination by signal, **WCOREDUMP** returns true if the process dumped core (**core dump**) in response to receiving the signal.
 - **WIFSTOPPED** and **WIFCONTINUED** return true if the process was stopped or continued.
 - If **WIFSTOPPED** is true, **WSTOPSIG** provides the number of the signal that stopped the process.
 

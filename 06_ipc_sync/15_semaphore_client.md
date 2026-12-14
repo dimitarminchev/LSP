@@ -1,13 +1,6 @@
 ## Semaphore Client
 
-- Set up 2 semaphores - the first indicates that the server should read, the second for the client
-- Create **semaphore-server**, exit on error
-- Attach the shared memory
-- While the current message is not "q":
-- Request the client semaphore resource and print the next message
-- Read a new line from the keyboard into the shared memory
-- Release the server's semaphore
-- Detach the shared memory
+Use 2 semaphores: the first indicates that the server should read, and the second that the client should read. Generate a key from the file **semaphore-server**, and exit on error. Attach the shared memory. While the current message is not **"q"**: request the client semaphore resource and print the message; read a new line from the keyboard into the shared memory; release the server's semaphore. Detach the shared memory.
 
 ### semaphore-client.c
 ```c
@@ -26,21 +19,21 @@ int main(int argc, char * argv[])
   if (key == -1)
   {
      printf("Error ftok.\n");
-     return EXIT_FAILURE;
+     return EXIT_FAILURE; // -1
   }
 
   int shmid = shmget(key, sizeof(struct memory_block), 0666);
   if (shmid == -1)
   {
      printf("Error shmget.\n");
-     return EXIT_FAILURE;
+     return EXIT_FAILURE; // -1
   }
 
   int semid = semget(key, 2, 0666);
   if(semid == -1)
   {
     printf("Error semget.\n");
-    return EXIT_FAILURE;
+    return EXIT_FAILURE; // -1
   }
 
   struct sembuf buf[2];
@@ -58,7 +51,7 @@ int main(int argc, char * argv[])
     semop(semid, (struct sembuf*) &buf[1], 1);
     printf("Server: %s\n", mb->string);
     int i = 0;
-    while ((i < (MAX_LEN - 1)) && ((mb->string[i++] = getchar()) !=  '\n') );
+    while ((i < (MAX_LEN - 1)) && ((mb->string[i++] = getchar()) != '\n') );
     mb->string[i] = '\0';
     buf[0].sem_op = 1;
     buf[1].sem_op = -1;
@@ -67,6 +60,13 @@ int main(int argc, char * argv[])
 
   printf("Client exits\n");
   shmdt((void *) mb);
-  return EXIT_SUCCESS;
+  
+  return EXIT_SUCCESS; // 0
 }
+```
+
+Compile and run the program:
+```
+gcc semaphore-client.c -o semaphore-client
+./semaphore-client
 ```

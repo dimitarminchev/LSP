@@ -1,20 +1,17 @@
 ## File Locking
 
-Use the **fcntl()** method, which provides a pointer to the **flock** structure. This call manipulates the file descriptor **fd**, depending on the command **cmd**:
+Use the **fcntl()** method, which is passed a pointer to a **flock** structure. This call manipulates the file descriptor **fd** depending on the command **cmd**:
 
 - To lock a block of a file, use **F_SETLK**.
-- If the block is already locked, use **F_GETLK** to get information about the locking process.
+- If the block is already locked, use **F_GETLK** to get information about the process that locked it.
 - To unlock a block of a file, use **F_SETLK**, but set **flock.l_type = F_UNLCK**.
 
 ```c
-#include<stdio.h>
-FILE *fopen(const char *pathname, const char *mode);
-size_t fread(void *ptr, size_t size, size_t nmemb, FILE *stream);
-int fseek(FILE *stream, long offset, int whence);
-int fclose(FILE * stream);
+#include <fcntl.h>
+int fcntl(int fd, int cmd, struct flock *lock);
 ```
 
-The flock structure
+The **flock** structure:
 ```c
 struct flock {
    ...

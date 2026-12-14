@@ -11,6 +11,6 @@ int semop(int semid, struct sembuf *sops, size_t nsops);
 ```
 
 - **semget()** - returns the System V semaphore set identifier associated with the **key** argument.
-- **semctl()** with **cmd = SETVAL** - Sets the value of **semval** to become **arg.val** for the **semnum**-th semaphore in the set.
-- **semctl()** with **cmd = IPC_RMID** - removes the semaphore.
-- **semop()** - performs operations on selected semaphores from the set designated by **semid**.
+- **semctl()** with **cmd = SETVAL** - sets the value **semval** of the **semnum**-th semaphore in the set to **arg.val**.
+- **semctl()** with **cmd = IPC_RMID** - removes the semaphore set.
+- **semop()** - performs operations on selected semaphores from the set identified by **semid**.

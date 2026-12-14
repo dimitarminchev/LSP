@@ -16,8 +16,8 @@ int connect(int sockfd, const struct sockaddr *addr, socklen_t addrlen);
 To accept connections, the following steps are performed:
 
 1. A socket is created with **socket()**.
-2. The socket is bound to a local address using **bind()**, so that other sockets can **connect()** to it.
-3. The willingness to accept incoming connections and a queue limit for incoming connections are specified with **listen()**.
+2. The socket is bound to a local address using **bind()**, so that other sockets can connect to it with **connect()**.
+3. The willingness to accept incoming connections and the limit on the queue of incoming connections are specified with **listen()**.
 4. Connections are accepted with **accept()**.
 
 ![sockets_stream.png](sockets_stream.png) 

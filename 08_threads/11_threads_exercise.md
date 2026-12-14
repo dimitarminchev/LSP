@@ -1,5 +1,6 @@
-## Threads Exercise 
-Practice the materials from this topic by implementing the project presented below.
+## Threads Exercise
+
+Practice the materials from the topic by implementing the project presented below.
 
 ### ThreadedChat
 Refactor the network server/client program pair from the previous topic with the following changes:

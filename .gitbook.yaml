@@ -1,0 +1,8 @@
+# GitBook Git Sync configuration (GitHub -> GitBook).
+# Every branch of this repository (Bulgarian, English) is synced into its own
+# GitBook space; the book navigation is taken from SUMMARY.md.
+root: ./
+
+structure:
+  readme: README.md
+  summary: SUMMARY.md

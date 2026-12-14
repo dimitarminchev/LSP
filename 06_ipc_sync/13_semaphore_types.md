@@ -1,8 +1,6 @@
-## Defining Common Data
+## Defining the Common Data
 
-Define the lock file **semaphore-server**. 
-Define the structure for the shared memory **memory_block**. 
-The variable **string** contains the current message.
+We define the file **semaphore-server**, from which the key is generated. We define the shared memory structure **memory_block**. The variable **string** contains the current message.
 
 ### semaphore-types.h
 ```c

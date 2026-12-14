@@ -1,14 +1,8 @@
 ## Using Anonymous Pipes
 
-- Open a pipe (**pipe**) and save the input/output file descriptors (**I/O FD**)
-- Create a child process (**fork**) 
-- Parent process: close the input file descriptor (**input/read**)
-  - Write a message to the output file descriptor (**output/write**) 
-  - Close the output file descriptor (**output/write**)
-- Child process: close the output file descriptor (**output/write**)
-  - Read a message from the input file descriptor (**input/read**)
-  - Print the received message
-  - Close the input file descriptor (**input/read**)
+Open a pipe (**pipe**) and save the input/output file descriptors (**I/O FD**). Create a child process (**fork**):
+- **Parent process**: close the input file descriptor (**input/read**). Write a message to the output file descriptor (**output/write**). Close the output file descriptor (**output/write**).
+- **Child process**: close the output file descriptor (**output/write**). Read a message from the input file descriptor (**input/read**). Print the received message. Close the input file descriptor (**input/read**).
 
 ### pipe-pass-message.c
 ```c
@@ -25,14 +19,14 @@ int main(int argc, char ** argv)
    if(pd == -1)
    {
      printf("Error pipe!\n");
-     return EXIT_FAILURE;
+     return EXIT_FAILURE; // -1
    }
 
    int pid = fork();
    if(pid == -1)
    {
      printf("Error fork!\n");
-     return EXIT_FAILURE;
+     return EXIT_FAILURE; // -1
    }
 
    if(pid > 0)
@@ -57,7 +51,12 @@ int main(int argc, char ** argv)
      printf("\n");
    }
 
-   return EXIT_SUCCESS;
+   return EXIT_SUCCESS; // 0
 }
+```
 
+Compile and run the program:
+```
+gcc pipe-pass-message.c -o pipe-pass-message
+./pipe-pass-message
 ```

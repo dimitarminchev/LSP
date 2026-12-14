@@ -1,11 +1,6 @@
 ## Displaying Signal Information
 
-- Define the signal handler function for **SIGTERM**
-- Initialize a signal set with only **SIGTERM** excluded
-- Set an event handler for **SIGTERM**
-- Print the process identifier (**pid**)
-- Wait for and output appropriate messages for incoming signals
-- If an error occurs, terminate the program
+Define a signal handler function for **SIGTERM**. Initialize a set containing all signals except **SIGTERM** and block the signals in it. Set the function as the handler of the **SIGTERM** signal. Print the process identifier (**pid**). Wait for incoming signals and print appropriate messages for them. If an error occurs, terminate the program.
 
 ### signal-info.c
 ```c
@@ -39,6 +34,12 @@ int main(int argc, char* argv[])
     printf("Signal %i: %s\n", sig, strsignal(sig));
   }
 
-  return EXIT_FAILURE;
+  return EXIT_FAILURE; // -1
 }
+```
+
+Compile and run the program:
+```
+gcc signal-info.c -o signal-info
+./signal-info
 ```

@@ -1,6 +1,6 @@
-## Standart Streams
+## Standard Streams
 
-In general, computer programs receive input data (_keyboard, file, etc._), process it, and produce output results in the form of output data (_files, text, image, etc._). For standard console applications, the input data is entered via the computer's keyboard, and the output data is displayed on a text screen.
+In general, computer programs receive input data (_keyboard, file, etc._), process it and output the result in the form of output data (_files, text, image, etc._). For standard console applications, the input data is entered via the computer's keyboard, and the output data is displayed on a text screen.
 
 In this model of input and output of data, it is not known in advance how much and what type of data will be received from users and correspondingly output as a result. This type of input and output is called text **streams**.
 

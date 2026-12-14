@@ -1,8 +1,6 @@
 ## Display File Source Code
 
-- Initialize the variables
-- Execute **nano show-source.c**
-- If execution is unsuccessful, output a message and exit
+Initialize the variables. Execute **nano show-source.c**. If execution is unsuccessful, print a message and exit.
 
 ### show-source.c
 ```c
@@ -19,4 +17,10 @@ int main(int argc, char * argv[])
    }
    return EXIT_SUCCESS; // 0
 }
+```
+
+Compile and run the program:
+```
+gcc show-source.c -o show-source
+./show-source
 ```

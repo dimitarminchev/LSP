@@ -1,17 +1,17 @@
-## Processes 
+## Processes
 
 - Processes are object code in execution: active, alive, running programs.
-- Processes consist of data (**data**), resources (**resources**), state (**state**), and a virtualized computer (**virtualized computer**).
+- Processes consist of **data**, **resources**, **state** and a **virtualized computer**.
 - Each process is represented by a unique process identifier (**pid**).
-- The process that the kernel starts when there are no other executable processes is the idle process (**idle process**), its identifier is **pid = 0**.
-- The process that creates a new process is known as the parent (**parent**), and the new process is known as the child (**child**).
-- Each process is owned by a user (**user**) and a group (**group**).
+- The process that the kernel starts when there are no other runnable processes is the **idle process**, with identifier **pid = 0**.
+- The process that creates a new process is known as the **parent**, and the new process is known as the **child**.
+- Each process is owned by a **user** and a **group**.
 
 The possible states of a process are shown in the figure below:
 
 ![01_processes.png](01_processes.png)
 
-### Note:
+### Note
 
 > If files are the most fundamental abstraction in a Unix system, processes are the second most fundamental. Processes are object code in execution: active, alive, running programs. But they're more than just object code—processes consist of data, resources, state, and a virtualized computer.
 >

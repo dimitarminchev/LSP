@@ -1,9 +1,6 @@
 ## Writing Sentences to a File
 
-Create an empty file **sentences.txt**, in case of failure print an error and exit.
-Do the following 100 times: call **getSentence()** to get new text in the buffer and its length, write the buffer to the file and record the number of bytes.
-If the number of written bytes is -1, print an error and exit.
-Close the file, output an error in case of failure.
+Create an empty file **sentences.txt**, and in case of failure print an error and exit. Do the following 100 times: call **getSentence()** to get a new text in the buffer and its length, write the buffer to the file and store the number of written bytes. If the number of written bytes is -1, print an error and exit. Close the file, and print an error in case of failure.
 
 ### writefile.c
 ```c
@@ -51,4 +48,11 @@ int main(int argc, char *argv[])
     printf("SUCCESS!\n");
     return 0;
 }
+```
+
+Compile and run the program, then display the contents of the file **sentences.txt**:
+```
+gcc writefile.c -o writefile
+./writefile
+cat sentences.txt
 ```

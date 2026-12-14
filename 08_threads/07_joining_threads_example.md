@@ -2,8 +2,8 @@
 
 - Define a function for generating permutations
 
-- Define a function for thread operation:
-  - Allocate a vector with size **arg**
+- Define the function executed by the threads:
+  - Allocate memory for a vector of size **arg**
   - Initialize the vector with the first permutation and print it
   - While there is a next permutation: generate, print and synchronize
   - Clean up by freeing the vector memory and terminating the thread
@@ -45,13 +45,13 @@ void reverse(int *v, int n)
 int permute(int *v, int n)
 {
   int i = n-1, j;
-  while((i > 1) && (v[1] < v[i-1])) i--;
-  if(v[i] > v[i-1])
+  while((i > 0) && (v[i] < v[i-1])) i--;
+  if(i > 0)
   {
     j = n - 1;
     while(v[j] < v[i-1]) j--;
     swap(&v[j], &v[i-1]);
-    reverse(&v[i], n-1);
+    reverse(&v[i], n-i);
     return 1;
   }
   return 0;
@@ -73,7 +73,7 @@ void * func(void *arg)
   pthread_exit(arg);
 }
 // Main
-int main(int argc, char *argv)
+int main(int argc, char *argv[])
 {
    void *ret;
    int result;
@@ -88,7 +88,7 @@ int main(int argc, char *argv)
       return EXIT_FAILURE; // return -1;
    }
 
-   // tread two
+   // thread two
    int n2 = 3;
    result = pthread_create(&thread2,NULL,func,&n2);
    if(result != 0)
@@ -122,7 +122,8 @@ int main(int argc, char *argv)
 }
 ```
 
-Компилиране на програмата с изрична инструкция към компилатора да поддръжка нишки:
+Compile and run the program, explicitly instructing the compiler to use the threads library:
 ```
 gcc threads-join.c -o threads-join -lpthread
+./threads-join
 ```

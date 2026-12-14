@@ -1,12 +1,6 @@
-## Memory Client
+## Shared Memory Client
 
-Create **./shared-memory-server**, exit on error. 
-Allocate the shared memory. 
-While the current message is not "q". 
-Lock the memory for the client, set the server's turn. 
-Wait if the server is using the memory. 
-If the server has processed the last message - indicate that the client has processed the current message, print the message from the server, read a line from the keyboard and remove the client lock. 
-Remove the shared memory.
+Generate a key from the file **./shared-memory-server** (**ftok()**), and exit on error. Get access to the shared memory. While the current message is not **"q"**: lock the memory for the client and give the turn to the server; wait while the server is using the memory; if the server has processed the last message, mark that the client has processed the current message, print the message from the server, read a line from the keyboard and release the client lock. Detach the shared memory.
 
 ### shared-memory-client.c
 ```c
@@ -43,13 +37,13 @@ int main(int argc, char ** argv)
     mb->client_lock = BUSY;
     mb->turn = SERVER;
     while((mb->server_lock == BUSY) &&
-          (mb->turn == SERVER))
+          (mb->turn == SERVER));
     if(mb->read_last == SERVER)
     {
       mb->read_last = CLIENT;
       printf("Received: %s\n", mb->string);
       while( (i < (MAX_LEN - 1)) &&
-             ((mb->string[i++] = getchar()) != '\n') )
+             ((mb->string[i++] = getchar()) != '\n') );
       mb->string[i] = '\0';
       mb->client_lock = FREE;
     }
@@ -59,4 +53,10 @@ int main(int argc, char ** argv)
   shmdt((void*)mb);
   return EXIT_SUCCESS;
 }
+```
+
+Compile and run the program:
+```
+gcc shared-memory-client.c -o shared-memory-client
+./shared-memory-client
 ```

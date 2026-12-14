@@ -4,4 +4,4 @@
 
 **pthread_join()** blocks the calling thread until the thread with identifier **threadid** terminates.
 
-The programmer can obtain the termination status of the thread if indicated by a call to **pthread_exit()**.
+The programmer can obtain the value with which the thread terminated, if it was passed in the call to **pthread_exit()**.

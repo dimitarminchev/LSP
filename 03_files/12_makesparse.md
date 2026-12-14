@@ -1,12 +1,6 @@
 ## Create a File with a Hole
 
-- Initialize the variables
-- Create a file using the first argument passed to the program as its name
-- If it doesn't open, output an error and exit
-- Write the file name to the file
-- Skip 16777216 bytes forward in the file
-- Write the file name to the file again
-- Close the file
+Initialize the variables. Create a file using the first argument passed to the program as its name. If it cannot be opened, print an error and exit. Write the file name to the file. Skip 16777216 bytes forward in the file. Write the file name to the file again. Close the file.
 
 ### makesparse.c
 ```c
@@ -29,4 +23,11 @@ int main(int argc, char * argv[])
   fwrite(argv[1], 1, strlen(argv[1]), f);
   fclose(f);
 }
+```
+
+Compile and run the program, then check the disk space occupied by the file **sparse.txt**:
+```
+gcc makesparse.c -o makesparse
+./makesparse sparse.txt
+du sparse.txt
 ```

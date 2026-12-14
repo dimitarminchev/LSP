@@ -1,13 +1,13 @@
-## Defining Common Data
+## Defining the Common Data
 
-Define the queue identification number **FTOK_FILE**. Define the shared memory structure **memory_block**:
-- **server_lock** is 1 when the server is using the memory
-- **client_lock** is 1 when the client is using the memory
-- **turn** is 0 when waiting for a client message
-- **turn** is 1 when waiting for a message from the server
-- **read_last** is 0 when the client received the last message
-- **read_last** is 1 when the server received the last message
-- **string** holds the current message
+Define the file **FTOK_FILE**, from which the shared memory key is generated. Define the shared memory structure **memory_block**:
+- **server_lock** is **BUSY** when the server is using the memory, and **FREE** otherwise.
+- **client_lock** is **BUSY** when the client is using the memory, and **FREE** otherwise.
+- **turn** is **CLIENT** when waiting for a message from the client.
+- **turn** is **SERVER** when waiting for a message from the server.
+- **read_last** is **CLIENT** when the last message has been processed by the client.
+- **read_last** is **SERVER** when the last message has been processed by the server.
+- **string** holds the current message.
 
 ### shared-memory-types.h
 ```c
