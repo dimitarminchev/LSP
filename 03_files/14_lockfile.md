@@ -1,6 +1,6 @@
-## Заключи и пиши там
+## Заключване и запис във файл
 
-Отворете за писане или създайте **./testlocks.txt**. Докато заключване на 64 байта от **offset** е неуспешно: получете и отпечатайте информация за процеса на заключване и преместете **offset** с още 64 байта. Преместете **offset** байта от началото на файла и запишете информацията за текущия процес. Изчакайте натискане на клавиш **Enter**. Отключете 64 заключени байта, изведете грешка при неуспех. Затворете файла. 
+Отворете за писане или създайте **./testlocks.txt**. Докато заключване на 64 байта от **offset** е неуспешно: получете и отпечатайте информация за процеса на заключване и преместете **offset** с още 64 байта. Преместете се на **offset** байта от началото на файла и запишете информацията за текущия процес. Изчакайте натискане на клавиш **Enter**. Отключете 64-те заключени байта, а при неуспех изведете грешка. Затворете файла.
 
 ### lockfile.c
 ```c
@@ -14,7 +14,7 @@ int main(int argc, char * argv[])
   memset(str, 32, 64);
   struct flock fi;
   sprintf(str, "Stored by process %i", getpid());
-  int fd = open("testlocks.txt", O_RDWR|O_CREAT);
+  int fd = open("testlocks.txt", O_RDWR | O_CREAT, 0644);
   fi.l_type = F_WRLCK;
   fi.l_whence = SEEK_SET;
   fi.l_start = 0;
@@ -31,7 +31,7 @@ int main(int argc, char * argv[])
   write(fd, str, strlen(str));
   getchar();
   fi.l_type = F_UNLCK;
-  if (fcntl(fd, F_SETLK, &fi) == -1) printf("ERROR while blocking!\n");
+  if (fcntl(fd, F_SETLK, &fi) == -1) printf("ERROR while unlocking!\n");
   close(fd);
 } 
 ```

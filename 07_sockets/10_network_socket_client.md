@@ -1,7 +1,6 @@
 ## Мрежов сокет клиент
 
-Проверете входните аргументи, излезте при грешка. Отворете INET, STEAM сокет, излезте при грешка. Вземете хост името сървъра, излезте при грешка.
-Конфигурирайте и свържете сокета към адреса на сървъра и порт, излезте при грешка. Изведете на екрана, че очаквате вход и прочетете нов текстов ред от клавиатурата. Изпратете въведения текст към сокета. Прочетете отговор от сокета и го отпечатайте. Затворете сокета.
+Проверете входните аргументи, а при грешка излезте. Отворете сокет от тип **AF_INET**, **SOCK_STREAM**, а при грешка излезте. Получете информация за хоста на сървъра по неговия IP адрес, а при грешка излезте. Конфигурирайте и свържете сокета към адреса и порта на сървъра, а при грешка излезте. Изведете на екрана, че очаквате вход, и прочетете нов текстов ред от клавиатурата. Изпратете въведения текст в сокета. Прочетете отговора от сокета и го отпечатайте. Затворете сокета.
 
 ### network-socket-client.c
 ```c
@@ -48,13 +47,13 @@ int main(int argc, char ** argv)
   struct sockaddr_in serv_addr;
   memset((char *) &serv_addr, 0, sizeof(serv_addr));
   serv_addr.sin_family = AF_INET;
-  strncpy((char *)&serv_addr.sin_addr.s_addr, (char *)server->h_addr, server->h_length);
+  memcpy(&serv_addr.sin_addr.s_addr, server->h_addr, server->h_length);
   serv_addr.sin_port = htons(atoi(argv[2]));
   
   // Socket Connect
   if (connect(sock, (const struct sockaddr *) &serv_addr, sizeof(serv_addr)) < 0)
   {
-    printf("Socket Connect Error: %d", errno);
+    printf("Socket Connect Error: %d\n", errno);
     return EXIT_FAILURE; // -1
   }
   
@@ -70,7 +69,7 @@ int main(int argc, char ** argv)
 
   close(sock);
 
-  return EXIT_SUCCESS; // 0;
+  return EXIT_SUCCESS; // 0
 }
 ```
 

@@ -1,6 +1,6 @@
 ## Клиент за съобщения
 
-Отварете опашка за съобщения с даден ключ **KEY**. Изведете съобщение и излезте от програмата, в случай на неуспех. Прочетете тялото на съобщението от клавиатурата и задайте другите параметри на **msg_1_t**. Изпратете съобщение **msg_1_t** в опашката. Изчакайте **msg_2_t** и го отпечатайте. Изпратете потвърждение **msg_1_t**.
+Отворете опашка за съобщения с даден ключ **KEY**. В случай на неуспех изведете съобщение и излезте от програмата. Прочетете тялото на съобщението от клавиатурата и задайте другите параметри на **msg_1_t**. Изпратете съобщение **msg_1_t** в опашката. Изчакайте **msg_2_t** и го отпечатайте. Изпратете потвърждение **msg_1_t**.
 
 ### message-client.c
 ```c
@@ -29,15 +29,15 @@ int main(int argc, char ** argv)
   message1.body[i] = '\0';
   message1.mtype = 1;
   message1.snd_pid = getpid();
-  msgsnd(msgid, &message1, sizeof(struct msg_1_t), 0);
-  printf("Sended: %s\n", message1.body);
+  msgsnd(msgid, &message1, sizeof(struct msg_1_t) - sizeof(long), 0);
+  printf("Sent: %s\n", message1.body);
 
   struct msg_2_t message2;
-  msgrcv(msgid, &message2, sizeof(struct msg_2_t), 2, 0);
+  msgrcv(msgid, &message2, sizeof(struct msg_2_t) - sizeof(long), 2, 0);
   printf("Server [pid = %i] responded: %s\n", message2.snd_pid, message2.body);
 
   message1.mtype = 1;
-  msgsnd(msgid, &message1, sizeof(struct msg_1_t), 0);
+  msgsnd(msgid, &message1, sizeof(struct msg_1_t) - sizeof(long), 0);
 
   return EXIT_SUCCESS;
 }

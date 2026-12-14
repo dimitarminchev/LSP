@@ -10,7 +10,7 @@ pthread_cancel(thread);
 pthread_join(thread, NULL);
 ```
 
-- Маркираме нишката като неотменима
+- Маркираме нишката като непрекратима
   - ... докато работи
   - ... и докато не разрешим прекратяване
   - ... и достигнем точка за прекратяване
@@ -22,11 +22,11 @@ pthread_setcancelstate(PTHREAD_CANCEL_ENABLE, NULL);
 pthread_testcancel();
 ```
 
-- Правим нишката отменима по всяко време
-- Но засега я маркираме в неотменяемо състояние
+- Правим нишката прекратима по всяко време
+- Но засега я маркираме като непрекратима
   - ... докато работи
   - ... и докато не разрешим прекратяване
-- Нишката се прекратяване автоматично, няма нужда да достигаме до точка за прекратяване
+- Нишката се прекратява автоматично, няма нужда да достига до точка за прекратяване
 
 ```c
 pthread_setcanceltype(PTHREAD_CANCEL_ASYNCHRONOUS, NULL);
@@ -49,11 +49,12 @@ void * thread_func(void * arg)
   for(i=0; i<4; i++)
   {
      sleep(1);
-     printf("I am running verry important process %i ...\n", i+1);
+     printf("I am running very important process %i ...\n", i+1);
   }
   pthread_setcancelstate(PTHREAD_CANCEL_ENABLE, NULL);
   pthread_testcancel();
   printf("YOU WILL NOT STOP ME!!!\n");
+  return NULL;
 }
 int main(int argc, char * argv[])
 {
@@ -61,14 +62,15 @@ int main(int argc, char * argv[])
   pthread_create(&thread, NULL, thread_func, NULL);
   while(i < 1) sleep(1);
   pthread_cancel(thread);
-  printf("Requsted to cancel the thread!\n");
+  printf("Requested to cancel the thread!\n");
   pthread_join(thread, NULL);
   printf("The thread is stopped!\n");
   return EXIT_SUCCESS; // 0
 }
 ```
 
-Компилиране на програмата с изрична инструкция към компилатора да поддръжка нишки:
+Компилирайте и стартирайте програмата, като изрично укажете на компилатора да използва библиотеката за нишки:
 ```
 gcc threads-cancel.c -o threads-cancel -lpthread
+./threads-cancel
 ```

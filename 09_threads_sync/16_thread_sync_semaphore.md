@@ -1,6 +1,6 @@
-## Пример за синхронизиране посредством използване на семафор 
+## Пример за синхронизиране посредством използване на семафор
 
-Декларираме семафор (_Променлива: sem_). Декларираме баланс (_Променлива: balance_) и го инициираме с 1000. Дефинираме процедура при работа на нишката, която oбработва аргумента и освобождава семафора. Инициираме семафора със стойност нула (_Означава: Зает_). Стартираме първата нишка и предаваме параметър за сума на депозита (_Променлива: deposit_amount_). Стартираме втората нишка и предаваме параметър за сума на депозита (_Променлива: deposit_amount_). Изчакваме двете нишки да приключат своята работа и унищожаваме семафора.
+Декларираме семафор (_Променлива: sem_). Декларираме баланс (_Променлива: balance_) и го инициализираме с 1000. Дефинираме функция за нишките, която заема семафора, обработва аргумента и освобождава семафора. Инициализираме семафора със стойност 1 (_означава: свободен_). Стартираме първата нишка и ѝ предаваме сумата на депозита (_Променлива: deposit_amount_). Стартираме втората нишка и ѝ предаваме сумата на депозита (_Променлива: deposit_amount_). Изчакваме двете нишки да приключат своята работа и унищожаваме семафора.
 
 ### thread-sync-semaphore.c
 ```c
@@ -15,21 +15,22 @@ sem_t sem;
 // Global Variable Balance
 int balance = 1000;
 
-// Thread Handler Function to Deposit Money into the Ballance
+// Thread Handler Function to Deposit Money into the Balance
 void *deposit(void *arg)
 {
   // Critical Section
-  sem_post(&sem);
+  sem_wait(&sem);
 
   int deposit_amount = *(int *)arg;
   balance += deposit_amount;
   printf("Balance: $%i\n", balance);
 
-  sem_wait(&sem);
+  sem_post(&sem);
   // End of Critical Section
+  return NULL;
 }
 
-// Main Functoin
+// Main Function
 int main(int argc, char *argv[])
 {
   int result;
@@ -37,17 +38,17 @@ int main(int argc, char *argv[])
   int deposit_amount = 200;
 
   // Semaphore Initialization
-  sem_init(&sem, 0, 0);
+  sem_init(&sem, 0, 1);
 
   // Create Thread
   result = pthread_create(&thread1, NULL, &deposit, &deposit_amount);
-  if(result == -1)
+  if(result != 0)
   {
     printf("Error creating thread one.\n");
     return EXIT_FAILURE; // -1
   }
   result = pthread_create(&thread2, NULL, &deposit, &deposit_amount);
-  if(result == -1)
+  if(result != 0)
   {
     printf("Error creating thread two.\n");
     return EXIT_FAILURE; // -1
@@ -64,7 +65,8 @@ int main(int argc, char *argv[])
 }
 ```
 
-Компилиране на програмата с изрична инструкция към компилатора да поддръжка нишки:
+Компилирайте и стартирайте програмата, като изрично укажете на компилатора да използва библиотеката за нишки:
 ```
 gcc thread-sync-semaphore.c -o thread-sync-semaphore -lpthread
+./thread-sync-semaphore
 ```

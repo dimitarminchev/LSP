@@ -1,19 +1,20 @@
-## Четене и писане на файл
+## Писане във файл
+
+Библиотеката **unistd.h** съдържа метод за писане във файл:
 
 ```c
-#include<unistd.h>
-ssize_t write(int fd, const coid *buf, size_t count);
+#include <unistd.h>
+ssize_t write(int fd, const void *buf, size_t count);
 ```
 
-Библиотеката **unistd.h** съдържа методи за работа с файлове:
-- Записва **count** на брой байтове, започващи от **buf** до текущата позиция във файла, посочен от файловия дескриптор **fd**.
-- При успех се връща броят на записани байтове и се актуализира текущата позиция във файла.
-- При грешка в резултат се връща -1, а информацията се записва във **errno**.
+- Записва **count** на брой байта, започвайки от **buf**, на текущата позиция във файла, посочен от файловия дескриптор **fd**.
+- При успех се връща броят на записаните байтове и се актуализира текущата позиция във файла.
+- При грешка се връща -1, а информация за грешката се записва в **errno**.
 
-### Note:
+### Бележка
 
-> When a call to write( ) returns, the kernel has copied the data from the supplied buffer into a kernel buffer, but there is no guarantee that the data has been written out to its intended destination. Indeed, write calls return much too fast for that to be the case. The disparity in performance between processors and hard disks would make such behavior painfully obvious. 
+> Когато извикването на **write()** приключи, ядрото е копирало данните от подадения буфер в буфер на ядрото, но няма гаранция, че данните са записани на тяхното крайно местоназначение. Всъщност извикванията на **write()** приключват твърде бързо, за да е възможно това. Разликата в производителността между процесорите и твърдите дискове би направила подобно поведение болезнено очевидно.
 >
-> Instead, when a user-space application issues a write( ) system call, the Linux kernel performs a few checks, and then simply copies the data into a buffer. Later, in the background, the kernel gathers up all of the "dirty" buffers, sorts them optimally, and writes them out to disk (a process known as writeback). This allows write calls to occur lightning fast, returning almost immediately. It also allows the kernel to defer writes to more idle periods, and batch many writes together.
+> Вместо това, когато приложение от потребителското пространство направи системно извикване **write()**, ядрото на Линукс извършва няколко проверки и след това просто копира данните в буфер. По-късно, във фонов режим, ядрото събира всички "мръсни" буфери, сортира ги оптимално и ги записва на диска (процес, известен като **writeback**). Това позволява извикванията на **write()** да се изпълняват светкавично бързо, като приключват почти веднага. Освен това позволява на ядрото да отложи записите за периоди с по-ниско натоварване и да групира много записи заедно.
 >
-> The delayed writes do not change POSIX semantics. For example, if a read is issued for a piece of just-written data that lives in a buffer and is not yet on disk, the request will be satisfied from the buffer, and not cause a read from the "stale" data on disk. This behavior actually improves performance, as the read is satisfied from an in-memory cache without having to go to disk. The read and write requests interleave as intended, and the results are as expected—that is, if the system does not crash before the data makes it to disk! Even though an application may believe that a write has occurred successfully, in this event, the data will never make it to disk. 
+> Отложените записи не променят семантиката на POSIX. Например, ако бъде поискано четене на току-що записани данни, които се намират в буфер и все още не са на диска, заявката ще бъде обслужена от буфера, а не от "остарелите" данни на диска. Това поведение всъщност подобрява производителността, тъй като четенето се обслужва от кеша в паметта, без да е необходимо да се достъпва дискът. Заявките за четене и запис се редуват както е предвидено и резултатите са очакваните, стига системата да не се срине, преди данните да бъдат записани на диска! В такъв случай, въпреки че приложението смята, че записът е бил успешен, данните никога няма да достигнат до диска.

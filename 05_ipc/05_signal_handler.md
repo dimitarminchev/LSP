@@ -1,6 +1,6 @@
 ## Обработка на сигнал
 
-Дефинирайте функцията за обработка на сигнали **SIGTERM**. Иницирайте сигнал, като само **SIGHUP** е включен и блокирайте обработката на сигнали. Задайте обработчик на събития за **SIGTERM**. Отпечатайте идентификатора на процеса (**pid**). Влезте в безкраен цикъл.
+Дефинирайте функция за обработка на сигнала **SIGINT**. Инициализирайте празно множество от сигнали. Задайте функцията като обработчик на сигнала **SIGINT** (**Ctrl+C**). Отпечатайте идентификатора на процеса (**pid**). Влезте в безкраен цикъл.
 
 ### signal-handler.c
 ```c
@@ -13,7 +13,7 @@
 void signal_handler(int i)
 {
    printf ("Terminating\n");
-   exit(EXIT_SUCCESS); // 1
+   exit(EXIT_SUCCESS); // 0
 }
 
 // Main Program
@@ -23,6 +23,7 @@ int main(int argc, char ** argv)
    struct sigaction sa;
    sigset_t newset;
    sigemptyset(&newset);
+   sa.sa_mask = newset;
    sa.sa_flags = 0;
    sa.sa_handler = signal_handler;
    sigaction(SIGINT, &sa, NULL); // Ctrl+C

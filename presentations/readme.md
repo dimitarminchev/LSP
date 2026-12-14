@@ -1,4 +1,4 @@
-## Presentations
+## Презентации
 - [1. Linux_Basics.pdf](01_Linux_Basics.pdf)
 - [2. Programming.pdf](02_Programming.pdf)
 - [3. FileSystem_and_Files.pdf](03_FileSystem_and_Files.pdf)

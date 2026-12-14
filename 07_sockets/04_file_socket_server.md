@@ -1,6 +1,6 @@
 ## Файл сокет сървър
 
-Отворете Unix сокет за дейтаграми, при грешка изведете съобщение и излезте от програмата. Свържете сокета с файл **socket.file**, излезте при грешка. Вземете съобщение от сокета, излезте при грешка. Отпечатайте съобщението, затворете сокета и изтрийте сокет файла.
+Отворете Unix сокет за дейтаграми, при грешка изведете съобщение и излезте от програмата. Свържете сокета с файл **socket.file**, излезте при грешка. Вземете съобщение от сокета, излезте при грешка. Отпечатайте съобщението, затворете сокета и изтрийте файла на сокета.
 
 ### file-socket-server.c
 ```c
@@ -20,7 +20,7 @@ int main(int argc, char ** argv)
   int sock = socket(AF_UNIX, SOCK_DGRAM, 0);
   if(sock < 0)
   {
-    printf("Error socket,\n");
+    printf("Error socket.\n");
     return EXIT_FAILURE; // -1
   }
 
@@ -36,14 +36,13 @@ int main(int argc, char ** argv)
 
   char buf[BUF_SIZE];
   socklen_t len = sizeof(client);
-  int bytes = recvfrom(sock, buf, sizeof(buf), 0, &client, &len);
+  int bytes = recvfrom(sock, buf, sizeof(buf) - 1, 0, &client, &len);
   if(bytes < 0)
   {
     printf("Error recvfrom.\n");
     return EXIT_FAILURE; // -1
   }
   buf[bytes] = '\0';
-  client.sa_data[len] = 0;
   printf("Client: %s\n", buf);
 
   close(sock);

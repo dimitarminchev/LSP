@@ -1,6 +1,6 @@
-## Пример за изход от нишкa
+## Пример за изход от нишка
 
-Дефинираме функция за изход, която освобождава заетата памет. Дефинираме функция на нишката: Заключване на отмяната на нишката. Заемаме 1K памет и извеждаме съобщение. Добавяме манипулатор за почистване при изход от нишката, предаващ заетата памет като параметър. Отключваме отмяната на нишката. Отпечатваме 5 съобщения за 5 секунди. Извикваме и изпълняваме, манипулатора за почистване при изход от нишката.
+Дефинираме функция за почистване, която освобождава заетата памет. Дефинираме функцията на нишката: забраняваме прекратяването на нишката; заемаме 1K памет и извеждаме съобщение; добавяме обработчик за почистване при изход от нишката, като му предаваме заетата памет като параметър; разрешаваме прекратяването на нишката; отпечатваме 5 съобщения за 5 секунди; изваждаме и изпълняваме обработчика за почистване.
 
 ### thread-clean-exit.c
 
@@ -14,7 +14,7 @@
 void thread_cleanup_handler(void *arg)
 {
   free(arg);
-  printf("Freed %i bytes accolated memory.\n", MEM_SIZE);
+  printf("Freed %i bytes allocated memory.\n", MEM_SIZE);
 }
 // Thread Handler Function
 void *thread_handler(void * arg)
@@ -25,7 +25,7 @@ void *thread_handler(void * arg)
   void *mem = malloc(MEM_SIZE);
   printf("Allocated %i bytes memory.\n", MEM_SIZE);
 
-  // Attach Thread Cleanup Hanler
+  // Attach Thread Cleanup Handler
   pthread_cleanup_push(thread_cleanup_handler, mem);
 
   // End of Critical Section
@@ -39,13 +39,14 @@ void *thread_handler(void * arg)
 
   // Execute Thread Cleanup Handler
   pthread_cleanup_pop(1);
+  return NULL;
 }
 // Main Function
 int main(int argc, char *argv[])
 {
   pthread_t thread;
   int result = pthread_create(&thread, NULL, thread_handler, NULL);
-  if(result == -1)
+  if(result != 0)
   {
     printf("Error creating thread!\n");
     return EXIT_FAILURE; // -1
@@ -55,7 +56,8 @@ int main(int argc, char *argv[])
 }
 ```
 
-Компилиране на програмата с изрична инструкция към компилатора да поддръжка нишки:
+Компилирайте и стартирайте програмата, като изрично укажете на компилатора да използва библиотеката за нишки:
 ```
 gcc thread-clean-exit.c -o thread-clean-exit -lpthread
+./thread-clean-exit
 ```

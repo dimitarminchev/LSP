@@ -1,7 +1,6 @@
 ## Мрежов сокет сървър
 
-Проверете входните аргументи, излезте при грешка. Отворете INET, STEAM сокет, излезте при грешка. Инициализирайте структурата **sockaddr_in** за сървъра. Свържете гнездото към порт, излезте при грешка. Започнете да слушате, разрешете само една връзка. Приемете нова връзка, излезте при грешка.
-Прочетете от сокета в буфер. Отпечатайте полученото съобщението от буфера. Изпратете "OK" в сокета. Затворете сокета.
+Проверете входните аргументи, а при грешка излезте. Отворете сокет от тип **AF_INET**, **SOCK_STREAM**, а при грешка излезте. Инициализирайте структурата **sockaddr_in** за сървъра. Свържете сокета към порт, а при грешка излезте. Започнете да слушате за входящи връзки. Приемете нова връзка, а при грешка излезте. Прочетете от сокета в буфер. Отпечатайте полученото съобщение от буфера. Изпратете "OK" в сокета. Затворете сокета.
 
 ### network-socket-server.c
 ```c
@@ -49,13 +48,13 @@ int main(int argc, char ** argv)
   // Socket Listen
   if ((listen(sock_server, 5)) != 0) 
   {
-        printf("Socket Listen Error: %d\n", errno);
-		return EXIT_FAILURE; // -1
+    printf("Socket Listen Error: %d\n", errno);
+    return EXIT_FAILURE; // -1
   }
   
   // Client Address
   struct sockaddr_in client_address;
-  int len = sizeof(client_address);
+  socklen_t len = sizeof(client_address);
   int sock_client = accept(sock_server, (struct sockaddr *) &client_address, &len);
   if (sock_client < 0)
   {
@@ -67,14 +66,14 @@ int main(int argc, char ** argv)
   char buf[BUF_SIZE];
   memset(buf, 0, BUF_SIZE);
   read(sock_client, buf, BUF_SIZE-1);
-  buf[BUF_SIZE] = '\0';
+  buf[BUF_SIZE - 1] = 0;
   printf("Received message: %s\n", buf);
   write(sock_client, "OK", 2);
   
   close(sock_client);
   close(sock_server);
   
-  return EXIT_SUCCESS; // 0;
+  return EXIT_SUCCESS; // 0
 }
 ```
 

@@ -2,8 +2,8 @@
 
 - Дефинираме функция за генериране на пермутации
 
-- Дефинираме функция при работа на нишките:
-  - Разпределяме вектор с размер **arg**
+- Дефинираме функцията, която изпълняват нишките:
+  - Заделяме памет за вектор с размер **arg**
   - Инициализираме вектора с първата пермутация и го отпечатваме
   - Докато има следваща пермутация: генерираме, отпечатваме и синхронизираме
   - Почистваме, като освобождаваме заетата от вектора памет и приключваме нишката
@@ -45,13 +45,13 @@ void reverse(int *v, int n)
 int permute(int *v, int n)
 {
   int i = n-1, j;
-  while((i > 1) && (v[1] < v[i-1])) i--;
-  if(v[i] > v[i-1])
+  while((i > 0) && (v[i] < v[i-1])) i--;
+  if(i > 0)
   {
     j = n - 1;
     while(v[j] < v[i-1]) j--;
     swap(&v[j], &v[i-1]);
-    reverse(&v[i], n-1);
+    reverse(&v[i], n-i);
     return 1;
   }
   return 0;
@@ -73,7 +73,7 @@ void * func(void *arg)
   pthread_exit(arg);
 }
 // Main
-int main(int argc, char *argv)
+int main(int argc, char *argv[])
 {
    void *ret;
    int result;
@@ -88,7 +88,7 @@ int main(int argc, char *argv)
       return EXIT_FAILURE; // return -1;
    }
 
-   // tread two
+   // thread two
    int n2 = 3;
    result = pthread_create(&thread2,NULL,func,&n2);
    if(result != 0)
@@ -122,7 +122,8 @@ int main(int argc, char *argv)
 }
 ```
 
-Компилиране на програмата с изрична инструкция към компилатора да поддръжка нишки:
+Компилирайте и стартирайте програмата, като изрично укажете на компилатора да използва библиотеката за нишки:
 ```
 gcc threads-join.c -o threads-join -lpthread
+./threads-join
 ```

@@ -10,4 +10,4 @@
 - [Функции за прекратяване на нишки](08_thread_cancellations.md)
 - [Типове при прекратяване на нишки](09_thread_cancellations_types.md)
 - [Пример за прекратяване на нишки](10_thread_cancellations_example.md)
-- [Упражнение върху нишки](11_threads_exercise.md) 
+- [Упражнение върху нишки](11_threads_exercise.md)
