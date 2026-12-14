@@ -1,14 +1,14 @@
-# Builds the e-books (EPUB, PDF, MOBI) for both languages into ./downloads.
+# Builds the e-books (EPUB, PDF, MOBI) for both languages into ./download.
 # Requires Pandoc and Calibre:
 #   winget install JohnMacFarlane.Pandoc
 #   winget install calibre.calibre
-# Usage: pwsh ./build.ps1 [-Languages bg,en]
+# Usage: pwsh ./download/build.ps1 [-Languages bg,en]
 
 param([string[]]$Languages = @('bg', 'en'))
 
 $ErrorActionPreference = 'Stop'
-$root = $PSScriptRoot
-$out = Join-Path $root 'downloads'
+$out = $PSScriptRoot
+$root = Split-Path $out -Parent
 $repoRaw = 'https://github.com/dimitarminchev/LSP/raw/master'
 
 function Find-Tool([string]$name, [string[]]$candidates) {

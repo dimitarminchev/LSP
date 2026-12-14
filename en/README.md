@@ -4,9 +4,9 @@ This project **Linux System Programming** is a joint initiative of Burgas Free U
 
 | Format | ISBN |
 | :--- | :--- |
-| [PDF](https://github.com/dimitarminchev/LSP/raw/master/downloads/en_book.pdf) | 978-619-7126-69-3 |
-| [MOBI](https://github.com/dimitarminchev/LSP/raw/master/downloads/en_book.mobi) | 978-619-7126-70-9 |
-| [EPUB](https://github.com/dimitarminchev/LSP/raw/master/downloads/en_book.epub) | 978-619-7126-71-6 |
+| [PDF](https://github.com/dimitarminchev/LSP/raw/master/download/en_book.pdf) | 978-619-7126-69-3 |
+| [MOBI](https://github.com/dimitarminchev/LSP/raw/master/download/en_book.mobi) | 978-619-7126-70-9 |
+| [EPUB](https://github.com/dimitarminchev/LSP/raw/master/download/en_book.epub) | 978-619-7126-71-6 |
 
 ## Author
 
