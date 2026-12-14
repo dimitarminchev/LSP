@@ -1,8 +1,23 @@
-# Линукс системно програмиране / Linux System Programming
+# Линукс системно програмиране 
 
-| Език / Language | Съдържание / Contents | PDF | EPUB | MOBI |
-| :--- | :--- | :--- | :--- | :--- |
-| Български | [Съдържание](bg/SUMMARY.md) | [PDF](bg/book.pdf) | [EPUB](bg/book.epub) | [MOBI](bg/book.mobi) |
-| English | [Contents](en/SUMMARY.md) | [PDF](en/book.pdf) | [EPUB](en/book.epub) | [MOBI](en/book.mobi) |
+**[Линукс системно програмиране](https://dimitar-minchev.gitbook.io/linux-system-programming/en)** е практическо ръководство за системно програмиране на C в Линукс: файлове, процеси, между процесна комуникация, сокети, нишки и демони.
 
-Онлайн / Online: [GitBook](https://dimitar-minchev.gitbook.io/linux-system-programming/)
+<img src="downloads/bg_cover.png" style="float:right" Width="100px" />
+
+| Формат | ISBN |
+| :--- | :--- |
+| [PDF](https://github.com/dimitarminchev/LSP/raw/master/downloads/bg_book.pdf) | 978-619-7126-69-3 |
+| [MOBI](https://github.com/dimitarminchev/LSP/raw/master/downloads/bg_book.mobi) | 978-619-7126-70-9 |
+| [EPUB](https://github.com/dimitarminchev/LSP/raw/master/downloads/bg_book.epub) | 978-619-7126-71-6 |
+
+# Linux System Programming
+
+**[Linux System Programming](https://dimitar-minchev.gitbook.io/linux-system-programming/en)** is a practical guide to C system programming in Linux: files, processes, inter-process communication, sockets, threads, and daemons.
+
+<img src="downloads/en_cover.png" style="float:right" Width="100px" />
+
+| Format | ISBN |
+| :--- | :--- |
+| [PDF](https://github.com/dimitarminchev/LSP/raw/master/downloads/en_book.pdf) | 978-619-7126-69-3 |
+| [MOBI](https://github.com/dimitarminchev/LSP/raw/master/downloads/en_book.mobi) | 978-619-7126-70-9 |
+| [EPUB](https://github.com/dimitarminchev/LSP/raw/master/downloads/en_book.epub) | 978-619-7126-71-6 |

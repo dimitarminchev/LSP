@@ -4,13 +4,13 @@ This project **Linux System Programming** is a joint initiative of Burgas Free U
 
 | Format | ISBN |
 | :--- | :--- |
-| [PDF](book.pdf) | 978-619-7126-69-3 |
-| [MOBI](book.mobi) | 978-619-7126-70-9 |
-| [EPUB](book.epub) | 978-619-7126-71-6 |
+| [PDF](https://github.com/dimitarminchev/LSP/raw/master/downloads/en_book.pdf) | 978-619-7126-69-3 |
+| [MOBI](https://github.com/dimitarminchev/LSP/raw/master/downloads/en_book.mobi) | 978-619-7126-70-9 |
+| [EPUB](https://github.com/dimitarminchev/LSP/raw/master/downloads/en_book.epub) | 978-619-7126-71-6 |
 
 ## Author
 
-**Dimitar Minchev** is a university lecturer at the Center for Informatics and Technical Sciences at Burgas Free University. He prepares students for the [Republican Student Olympiad in Programming](http://www.bcpc.eu/) in the [Competitive Programming Club](https://dev.bfu.bg/). He organizes a competition for the development of desktop and mobile applications [HACKATHON @ BFU](https://dev.bfu.bg/hackathon/). He created the unique [Academy for Talents in Programming](http://atp.bfu.bg/) and [School of Robotics](http://robots.bfu.bg/) for students from Burgas. He initiated the student programming competition [CODE@BURGAS](https://spoj.bfu.bg/). He participates in the national program [IT Skills and Career Training](https://github.com/dimitarminchev/ITCareer) of the Bulgarian Ministry of Education and Science.
+**Dimitar Minchev** is a university lecturer at the Center for Informatics and Technical Sciences at Burgas Free University. He participates in the national program [IT Skills and Career Training](https://github.com/dimitarminchev/ITCareer) of the Bulgarian Ministry of Education and Science. He initiated the student programming competition [CODE@BURGAS](https://codeburgas.com/).   He created the unique [Academy for Talents in Programming and School of Robotics](https://www.bfu.bg/bg/organizatsionna-struktura/akademiya-za-talanti-po-programirane) for students from Burgas. He prepares students for the [Republican Student Olympiad in Programming](http://www.bcpc.eu/) in the [Competitive Programming Club](https://www.bfu.bg/bg/studenti/studentski-zhivot/klub-po-sastezatelno-programirane). He organizes a competition for the development of desktop and mobile applications [HACKATHON @ BFU](https://dev.bfu.bg/hackathon/).
 
 | Contact |
 | :--- |
